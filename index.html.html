@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>إدارة التسويق - مستشفى الجهاز الهضمي والكبد السويس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f7fbff; /* very light blue */
+      --card: #ffffff;
+      --primary: #0b79d0; /* deep sky blue */
+      --accent: #7fc3ff; /* light accent */
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.6);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0b1724;min-height:100vh}
+    header{background:linear-gradient(90deg, rgba(127,195,255,0.12), rgba(11,121,208,0.06));backdrop-filter:blur(4px);padding:24px;border-bottom:1px solid rgba(11,121,208,0.06)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(11,121,208,0.12)}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    main{padding:28px 0}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:24px}
+
+    /* Card */
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(11,121,208,0.06);border:1px solid rgba(11,121,208,0.04)}
+    .upload-area{min-height:220px;border:2px dashed rgba(11,121,208,0.12);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center}
+    .upload-area.dragover{background:linear-gradient(180deg, rgba(127,195,255,0.04), rgba(127,195,255,0.02));border-color:var(--primary)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;cursor:pointer;border:none}
+    .btn.secondary{background:transparent;color:var(--primary);border:1px solid rgba(11,121,208,0.16)}
+    input[type=file]{display:none}
+
+    .file-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+    .file-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(11,121,208,0.03)}
+    .file-meta{display:flex;gap:12px;align-items:center}
+    .file-thumb{width:56px;height:40px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .meta-text{display:flex;flex-direction:column}
+    .meta-text small{color:var(--muted)}
+
+    .preview{height:640px;border-radius:12px;overflow:hidden;border:1px solid rgba(11,121,208,0.04)}
+    iframe{width:100%;height:100%;border:0}
+
+    footer{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr} .preview{height:420px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">جس</div>
+        <div>
+          <h1>إدارة التسويق - مستشفى الجهاز الهضمي والكبد (السويس)</h1>
+          <p class="lead">موقع لاستضافة وعرض ملفات HTML لفِرق التسويق، إعلانات الفيديو، ونشرات الخدمة بسرعة وأمان.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2>رفع ملفات HTML</h2>
+        <p class="lead">اسحب وأفلت ملفات .html أو اضغط للاختيار. سيتم إنشاء رابط مباشر (blob) لفتح الملف في نافذة جديدة ومعاينته داخل الموقع — يفتح فورًا دون انتظار موافقات خارجية.</p>
+
+        <div id="drop" class="upload-area" tabindex="0">
+          <div>
+            <strong>اسحب الملفات هنا أو</strong>
+            <div style="margin-top:8px">
+              <label class="btn" for="fileInput">اختر ملفات</label>
+              <input id="fileInput" type="file" accept="text/html" multiple />
+              <button id="clearAll" class="btn secondary" style="margin-left:8px">مسح الكل</button>
+            </div>
+          </div>
+          <small style="color:var(--muted)">يمكنك رفع صفحات HTML تروّج للخدمات، صفحات هبوط، إعلانات أو عينات محتوى</small>
+        </div>
+
+        <div class="file-list" id="fileList" aria-live="polite"></div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(11,121,208,0.04)">
+        <p style="color:var(--muted);font-size:13px">ملاحظات تقنية: روابط الـ"فتح" هي عناوين مؤقتة داخل المتصفح (blob URLs). لحفظ الملفات على خادم عام، يمكنك رفع هذا الملف (index.html) مع المجلد الذي يحتوي الملفات إلى خدمة استضافة ثابتة مثل GitHub Pages أو أي استضافة مشتركة.</p>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>معاينة الملف</h3>
+          <div class="preview" id="preview">
+            <iframe id="iframePreview" title="معاينة الملف"></iframe>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+            <small id="currentFile" style="color:var(--muted)">لم يتم اختيار ملف</small>
+            <div>
+              <button id="openNewTab" class="btn secondary">فتح في تبويب جديد</button>
+              <button id="downloadFile" class="btn">تحميل الملف</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4>تعليمات سريعة</h4>
+          <ul style="color:var(--muted);padding-left:18px">
+            <li>أفضل اسم للصفحة: <code>index.html</code> لكل ملف صفحة.</li>
+            <li>للمشاركة الدائمة: استضافة الملفات على GitHub Pages أو أي استضافة ملفات ثابتة.</li>
+            <li>هذه الصفحة تعمل محليًا: افتح الملف <code>index.html</code> في متصفحك أو ضعه على السيرفر.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    © إدارة التسويق - مستشفى الجهاز الهضمي والكبد (السويس)
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const drop = document.getElementById('drop');
+    const fileList = document.getElementById('fileList');
+    const iframe = document.getElementById('iframePreview');
+    const currentFile = document.getElementById('currentFile');
+    const openNewTab = document.getElementById('openNewTab');
+    const downloadFile = document.getElementById('downloadFile');
+    const clearAll = document.getElementById('clearAll');
+
+    let files = [];
+    let activeIndex = -1;
+
+    function renderList(){
+      fileList.innerHTML='';
+      if(files.length===0){fileList.innerHTML='<small style="color:var(--muted)">لا توجد ملفات مرفوعة بعد</small>'; return}
+      files.forEach((f, i)=>{
+        const item = document.createElement('div'); item.className='file-item';
+        const left = document.createElement('div'); left.className='file-meta';
+        const thumb = document.createElement('div'); thumb.className='file-thumb'; thumb.textContent = f.name.split('.').slice(0,1)[0].slice(0,2).toUpperCase();
+        const meta = document.createElement('div'); meta.className='meta-text';
+        const name = document.createElement('div'); name.textContent = f.name; name.style.fontWeight=600;
+        const small = document.createElement('small'); small.textContent = (f.size/1024).toFixed(1)+' KB';
+        meta.appendChild(name); meta.appendChild(small);
+        left.appendChild(thumb); left.appendChild(meta);
+
+        const actions = document.createElement('div'); actions.style.display='flex'; actions.style.gap='8px';
+        const btnView = document.createElement('button'); btnView.className='btn secondary'; btnView.textContent='عرض';
+        const btnDel = document.createElement('button'); btnDel.className='btn'; btnDel.textContent='حذف';
+        btnView.onclick = ()=>{setActive(i)};
+        btnDel.onclick = ()=>{removeFile(i)};
+        actions.appendChild(btnView); actions.appendChild(btnDel);
+
+        item.appendChild(left); item.appendChild(actions);
+        fileList.appendChild(item);
+      })
+    }
+
+    function setActive(i){
+      if(!files[i]) return; activeIndex = i; iframe.src = files[i].url; currentFile.textContent = files[i].name;
+      downloadFile.onclick = ()=>{ const a = document.createElement('a'); a.href = files[i].url; a.download = files[i].name; document.body.appendChild(a); a.click(); a.remove(); };
+      openNewTab.onclick = ()=>{ window.open(files[i].url, '_blank'); };
+    }
+
+    function removeFile(i){
+      if(files[i]) URL.revokeObjectURL(files[i].url);
+      files.splice(i,1);
+      if(activeIndex===i){ iframe.src=''; currentFile.textContent='لم يتم اختيار ملف'; activeIndex=-1 }
+      renderList();
+    }
+
+    function handleFiles(list){
+      Array.from(list).forEach(f=>{
+        if(!f.type.includes('html') && !f.name.endsWith('.html')) return;
+        const url = URL.createObjectURL(f);
+        files.push({name:f.name,size:f.size,url,file:f});
+      });
+      renderList();
+      if(activeIndex===-1 && files.length>0) setActive(0);
+    }
+
+    fileInput.addEventListener('change',(e)=>{ handleFiles(e.target.files); fileInput.value=''; });
+
+    drop.addEventListener('dragover',(e)=>{ e.preventDefault(); drop.classList.add('dragover') });
+    drop.addEventListener('dragleave',()=>{ drop.classList.remove('dragover') });
+    drop.addEventListener('drop',(e)=>{ e.preventDefault(); drop.classList.remove('dragover'); handleFiles(e.dataTransfer.files) });
+
+    clearAll.addEventListener('click',()=>{
+      files.forEach(f=>URL.revokeObjectURL(f.url)); files=[]; activeIndex=-1; iframe.src=''; currentFile.textContent='لم يتم اختيار ملف'; renderList();
+    });
+
+    drop.addEventListener('keydown',(e)=>{ if(e.key==='Enter' || e.key===' ') fileInput.click(); });
+
+    renderList();
+  </script>
+</body>
+</html>
